@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Johez Street BBQ | Cape Town</title>
+  <meta name="description" content="Johez Street BBQ in Eerste River, Cape Town. Fresh locally sourced ingredients, ready-to-eat meals, BBQ, burgers, and gatsbys." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #070707;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --line: rgba(255,255,255,.10);
+      --text: #F5F5F5;
+      --muted: rgba(245,245,245,.72);
+      --brand: #FF7A00;
+      --brand2:#FF2D2D;
+      --ok: #22c55e;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --r: 18px;
+      --r2: 14px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(255,122,0,.22), transparent 55%),
+        radial-gradient(900px 600px at 90% 0%, rgba(255,45,45,.18), transparent 60%),
+        radial-gradient(900px 600px at 50% 120%, rgba(34,197,94,.10), transparent 55%),
+        #070707;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button{ font-family:inherit; }
+
+    /* ===== Top Bar / Nav ===== */
+    .topbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(7,7,7,.65);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 220px;
+    }
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), transparent 40%),
+        linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 14px 30px rgba(255,122,0,.18);
+      border: 1px solid rgba(255,255,255,.14);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      letter-spacing:.5px;
+      font-family: Montserrat, Inter, sans-serif;
+    }
+    .brand h1{
+      font-family: Montserrat, Inter, sans-serif;
+      font-size: 14px;
+      margin:0;
+      line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .nav button{
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      transition: .2s ease;
+      font-weight:600;
+      font-size: 13px;
+    }
+    .nav button:hover{
+      color: var(--text);
+      border-color: rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+    .nav button.active{
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(255,122,0,.22), rgba(255,45,45,.16));
+      border-color: rgba(255,255,255,.14);
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      min-width: 220px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-size: 13px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+    }
+    .pill .dot{
+      width:9px; height:9px;
+      border-radius:50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.12);
+    }
+
+    /* ===== Layout ===== */
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 22px 16px 60px;
+    }
+
+    .page{
+      display:none;
+      animation: fadeUp .25s ease;
+    }
+    .page.active{ display:block; }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(6px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+      .brand{ min-width:auto; }
+      .actions{ min-width:auto; }
+    }
+
+    .card{
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card.pad{ padding: 18px; }
+
+    .hero{
+      position: relative;
+      padding: 22px;
+      border-radius: var(--r);
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(900px 600px at 20% 20%, rgba(255,122,0,.18), transparent 55%),
+        radial-gradient(700px 500px at 80% 10%, rgba(255,45,45,.14), transparent 55%),
+        rgba(255,255,255,.04);
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        linear-gradient(120deg, rgba(255,122,0,.28), rgba(255,45,45,.10), rgba(255,255,255,0));
+      opacity:.35;
+      filter: blur(24px);
+      pointer-events:none;
+    }
+    .hero-inner{
+      position:relative;
+      display:grid;
+      gap: 12px;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      width:max-content;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-weight:600;
+      font-size: 13px;
+    }
+    .stars{
+      color: #ffd166;
+      letter-spacing: 1px;
+      font-weight:700;
+    }
+    .hero h2{
+      font-family: Montserrat, Inter, sans-serif;
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -.6px;
+    }
+    .hero p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+
+    .cta-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 8px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight:800;
+      font-size: 14px;
+      transition: .2s ease;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      color: #090909;
+      box-shadow: 0 18px 40px rgba(255,122,0,.20);
+    }
+    .btn.primary:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+    .btn.ghost{
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .btn.ghost:hover{ transform: translateY(-1px); background: rgba(255,255,255,.07); }
+
+    .quick{
+      display:grid;
+      gap:12px;
+    }
+    .mini{
+      padding: 14px;
+      border-radius: var(--r2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .mini h3{
+      margin:0 0 6px;
+      font-family: Montserrat, Inter, sans-serif;
+      font-size: 14px;
+      letter-spacing: .2px;
+    }
+    .mini p{
+      margin:0;
+      color: var(--muted);
+      line-height:1.5;
+      font-size: 13px;
+    }
+    .mini .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-weight:600;
+      font-size: 12px;
+    }
+    .tag b{ color: var(--text); font-weight:800; }
+
+    .section-title{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-family: Montserrat, Inter, sans-serif;
+      font-size: 20px;
+      letter-spacing: -.2px;
+    }
+    .section-title p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px){
+      .menu-grid{ grid-template-columns: 1fr; }
+    }
+    .menu-item{
+      padding: 14px;
+      border-radius: var(--r2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      display:grid;
+      gap: 10px;
+    }
+    .thumb{
+      height: 120px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.20), transparent 45%),
+        linear-gradient(135deg, rgba(255,122,0,.22), rgba(255,45,45,.14)),
+        rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .menu-item h4{
+      margin:0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .1px;
+      font-family: Montserrat, Inter, sans-serif;
+    }
+    .menu-item p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 900px){
+      .two-col{ grid-template-columns: 1fr; }
+    }
+
+    .review{
+      padding: 14px;
+      border-radius: var(--r2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .review b{ font-family: Montserrat, Inter, sans-serif; }
+    .review p{ margin:8px 0 0; color: var(--muted); line-height:1.6; }
+
+    .footer{
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(245,245,245,.62);
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+    }
+
+    .notice{
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(34,197,94,.10), rgba(255,255,255,.03));
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .map{
+      width:100%;
+      height: 360px;
+      border: 0;
+      display:block;
+      filter: grayscale(1) contrast(1.05) brightness(.95);
+    }
+
+    .form{
+      display:grid;
+      gap: 10px;
+    }
+    .input{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline: none;
+    }
+    .input::placeholder{ color: rgba(245,245,245,.45); }
+    textarea.input{ min-height: 110px; resize: vertical; }
+
+    .toast{
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.7);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(245,245,245,.9);
+      padding: 10px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      display:none;
+      z-index: 200;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" onclick="go('home'); return false;">
+        <div class="logo">J</div>
+        <div>
+          <h1>Johez Street BBQ</h1>
+          <p>Eerste River • Cape Town</p>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <button class="navbtn active" data-page="home" onclick="go('home')">Home</button>
+        <button class="navbtn" data-page="about" onclick="go('about')">About</button>
+        <button class="navbtn" data-page="menu" onclick="go('menu')">Menu</button>
+        <button class="navbtn" data-page="gallery" onclick="go('gallery')">Gallery</button>
+        <button class="navbtn" data-page="reviews" onclick="go('reviews')">Reviews</button>
+        <button class="navbtn" data-page="contact" onclick="go('contact')">Contact</button>
+      </nav>
+
+      <div class="actions">
+        <a class="pill" href="tel:0648364574" title="Call Johez Street BBQ">
+          <span class="dot" aria-hidden="true"></span>
+          Call: 064 836 4574
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HOME -->
+    <section id="home" class="page active" aria-label="Home">
+      <div class="grid">
+        <div class="hero">
+          <div class="hero-inner">
+            <div class="badge">
+              <span class="stars">★ 4.3</span>
+              <span>•</span>
+              <span>Fast Food Restaurant</span>
+              <span>•</span>
+              <span>Open • Closes 8pm</span>
+            </div>
+
+            <h2>Simple. Fresh. <span style="color:var(--brand);">Flavoursome</span> BBQ.</h2>
+            <p>
+              We are passionate about our craft, serving simple, fresh locally sourced ingredients
+              to create flavoursome combinations of ready-to-eat food and drinks — with local
+              favourite traditional to-go meals.
+            </p>
+
+            <div class="cta-row">
+              <button class="btn primary" onclick="go('menu')">View Menu</button>
+              <button class="btn ghost" onclick="go('contact')">Get Directions</button>
+              <a class="btn ghost" href="https://www.canva.com" target="_blank" rel="noopener">Menu Link (Canva)</a>
+            </div>
+
+            <div class="notice">
+              <b style="color:var(--text)">Service option:</b> Always offers <b style="color:var(--text)">all-you-can-eat</b> (as listed).
+              <br/>For confirmations on specials & availability, call the store.
+            </div>
+          </div>
+        </div>
+
+        <aside class="quick">
+          <div class="card pad">
+            <div class="section-title">
+              <h2>Quick Info</h2>
+              <p>Everything at a glance</p>
+            </div>
+
+            <div class="mini">
+              <h3>Address</h3>
+              <p>31 Humbolt Avenue, Perm Garden, Eerste River, Cape Town, 7100</p>
+              <div class="row" style="margin-top:10px;">
+                <span class="tag"><b>Area:</b> Eerste River</span>
+                <span class="tag"><b>City:</b> Cape Town</span>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h3>Hours</h3>
+              <p>Open now • Closes 8pm</p>
+              <div class="row" style="margin-top:10px;">
+                <span class="tag"><b>Status:</b> Open</span>
+                <span class="tag"><b>Close:</b> 20:00</span>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h3>Contact</h3>
+              <p><b style="color:var(--text)">Phone:</b> 064 836 4574</p>
+              <div class="cta-row" style="margin-top:10px;">
+                <a class="btn primary" href="tel:0648364574">Call Now</a>
+                <button class="btn ghost" onclick="copyText('064 836 4574')">Copy Number</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="section-title">
+              <h2>Popular Picks</h2>
+              <p>Quick highlights</p>
+            </div>
+
+            <div class="mini">
+              <h3>Gatsby & Burgers</h3>
+              <p>“For best Gatsby and Burgers please make a turn to Johez Street BBQ.”</p>
+              <p style="margin-top:10px;color:rgba(245,245,245,.55);font-size:12px;">— Hector Maramwidze (Google review snippet)</p>
+            </div>
+
+            <div class="mini">
+              <h3>Fresh + Local</h3>
+              <p>Locally sourced ingredients, simple combos, ready-to-eat meals & drinks.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">
+        <div>© <span id="y"></span> Johez Street BBQ • Cape Town</div>
+        <div>Built for a modern, mobile-first experience.</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page" aria-label="About">
+      <div class="card pad">
+        <div class="section-title">
+          <h2>About Johez Street BBQ</h2>
+          <p>Our vibe & what we stand for</p>
+        </div>
+
+        <div class="two-col">
+          <div class="mini">
+            <h3>Our Story</h3>
+            <p>
+              Johez Street BBQ is about that clean, street-style flavour — made with care.
+              We keep it simple: fresh local ingredients, honest portions, and meals that hit every time.
+            </p>
+            <p style="margin-top:10px;">
+              Whether you’re pulling up for a quick takeaway or hanging out for a proper eat,
+              we serve flavour-first combos that keep people coming back.
+            </p>
+          </div>
+
+          <div class="mini">
+            <h3>What You Can Expect</h3>
+            <p>✅ Fresh locally sourced ingredients</p>
+            <p>✅ Ready-to-eat meals & drinks</p>
+            <p>✅ Traditional to-go favourites</p>
+            <p>✅ All-you-can-eat option (as listed)</p>
+            <p style="margin-top:10px;color:rgba(245,245,245,.55);font-size:12px;">
+              Tip: Call ahead to confirm specials and serving times.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-top:14px;">
+          <button class="btn primary" onclick="go('menu')">Explore Menu</button>
+          <button class="btn ghost" onclick="go('contact')">Find Us</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="page" aria-label="Menu">
+      <div class="card pad">
+        <div class="section-title">
+          <h2>Menu</h2>
+          <p>Modern layout • easy to update</p>
+        </div>
+
+        <div class="notice" style="margin-bottom:14px;">
+          <b style="color:var(--text)">Menu link:</b> listed as Canva.
+          You can replace the button URL with the real menu link anytime.
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="thumb" aria-hidden="true"></div>
+            <h4>Gatsby (Signature)</h4>
+            <p>Big flavour, big portion — the local favourite.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="thumb" aria-hidden="true"></div>
+            <h4>Burgers</h4>
+            <p>Juicy, flame-kissed, stacked the right way.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="thumb" aria-hidden="true"></div>
+            <h4>BBQ Plates</h4>
+            <p>Simple, fresh, and satisfying — ready to eat.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="thumb" aria-hidden="true"></div>
+            <h4>Traditional To-Go Meals</h4>
+            <p>Local favourites made for takeaway convenience.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="thumb" aria-hidden="true"></div>
+            <h4>Drinks</h4>
+            <p>Cold drinks to match the heat from the grill.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="thumb" aria-hidden="true"></div>
+            <h4>All-You-Can-Eat</h4>
+            <p>Option available (as listed) — call to confirm details.</p>
+          </div>
+        </div>
+
+        <div class="cta-row" style="margin-top:14px;">
+          <a class="btn primary" href="https://www.canva.com" target="_blank" rel="noopener">Open Menu (Canva)</a>
+          <button class="btn ghost" onclick="go('contact')">Order / Call</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="page" aria-label="Gallery">
+      <div class="card pad">
+        <div class="section-title">
+          <h2>Gallery</h2>
+          <p>Add real photos later</p>
+        </div>
+
+        <div class="menu-grid">
+          <div class="menu-item"><div class="thumb"></div><h4>Food Shot 1</h4><p>Replace with real images of meals.</p></div>
+          <div class="menu-item"><div class="thumb"></div><h4>Food Shot 2</h4><p>Burgers / gatsby close-ups work great.</p></div>
+          <div class="menu-item"><div class="thumb"></div><h4>Storefront</h4><p>Show the entrance so customers recognize it.</p></div>
+          <div class="menu-item"><div class="thumb"></div><h4>Behind the Grill</h4><p>Short “making” clips boost trust.</p></div>
+          <div class="menu-item"><div class="thumb"></div><h4>All-You-Can-Eat</h4><p>Feature platters or buffet layout if applicable.</p></div>
+          <div class="menu-item"><div class="thumb"></div><h4>Happy Customers</h4><p>Always good for social proof.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="page" aria-label="Reviews">
+      <div class="card pad">
+        <div class="section-title">
+          <h2>Reviews</h2>
+          <p>What people say</p>
+        </div>
+
+        <div class="two-col">
+          <div class="review">
+            <b>Hector Maramwidze</b>
+            <div style="margin-top:6px;color:#ffd166;font-weight:800;">★★★★★</div>
+            <p>“For best Gatsby and Burgers please make a turn to Johez Street BBQ.”</p>
+          </div>
+
+          <div class="review">
+            <b>Google Rating</b>
+            <div style="margin-top:6px;color:#ffd166;font-weight:800;">★★★★☆</div>
+            <p>4.3 rating (based on listed reviews). Add more reviews here as you grow.</p>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:14px;">
+          Want more trust fast? Add: <b style="color:var(--text)">real photos</b>, <b style="color:var(--text)">updated hours</b>,
+          and a <b style="color:var(--text)">WhatsApp order button</b>.
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page" aria-label="Contact">
+      <div class="card" style="overflow:hidden;">
+        <div class="card pad" style="border:0; border-bottom:1px solid rgba(255,255,255,.10); border-radius:0;">
+          <div class="section-title">
+            <h2>Contact & Location</h2>
+            <p>Visit us in Eerste River</p>
+          </div>
+
+          <div class="two-col">
+            <div class="mini">
+              <h3>Details</h3>
+              <p><b style="color:var(--text)">Address:</b> 31 Humbolt Avenue, Perm Garden, Eerste River, Cape Town, 7100</p>
+              <p style="margin-top:8px;"><b style="color:var(--text)">Phone:</b> <a href="tel:0648364574">064 836 4574</a></p>
+              <p style="margin-top:8px;"><b style="color:var(--text)">Hours:</b> Open • Closes 8pm</p>
+
+              <div class="cta-row" style="margin-top:12px;">
+                <a class="btn primary" href="tel:0648364574">Call Now</a>
+                <button class="btn ghost" onclick="copyText('31 Humbolt Avenue, Perm Garden, Eerste River, Cape Town, 7100')">Copy Address</button>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h3>Send a Message</h3>
+              <form class="form" onsubmit="fakeSend(event)">
+                <input class="input" type="text" placeholder="Your name" required />
+                <input class="input" type="tel" placeholder="Your phone number" required />
+                <textarea class="input" placeholder="Your message (e.g. order request / enquiry)" required></textarea>
+                <button class="btn primary" type="submit">Send Message</button>
+                <p style="margin:0;color:rgba(245,245,245,.55);font-size:12px;line-height:1.5;">
+                  This demo form shows a success message. To make it real, connect it to email/WhatsApp/API later.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Embed -->
+        <iframe
+          class="map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=31%20Humbolt%20Avenue%20Perm%20Garden%20Eerste%20River%20Cape%20Town%207100&output=embed"
+          title="Map to Johez Street BBQ">
+        </iframe>
+      </div>
+
+      <div class="footer">
+        <div>Tip: Add your Facebook link + WhatsApp button here.</div>
+        <div>© <span id="y2"></span> Johez Street BBQ</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Set year
+    document.getElementById('y').textContent = new Date().getFullYear();
+    document.getElementById('y2').textContent = new Date().getFullYear();
+
+    function go(pageId){
+      // Toggle pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(pageId);
+      if(target) target.classList.add('active');
+
+      // Toggle active nav button
+      document.querySelectorAll('.navbtn').forEach(b => b.classList.remove('active'));
+      const btn = document.querySelector(`.navbtn[data-page="${pageId}"]`);
+      if(btn) btn.classList.add('active');
+
+      // Jump to top (so it feels like a real new page)
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.style.display = 'none';
+      }, 2200);
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        toast('Copied ✅');
+      }catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast('Copied ✅');
+      }
+    }
+
+    function fakeSend(e){
+      e.preventDefault();
+      toast('Message sent ✅ (demo)');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
